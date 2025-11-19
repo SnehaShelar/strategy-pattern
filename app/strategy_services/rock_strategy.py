@@ -2,5 +2,6 @@ from app.strategy_interface import StrategyProviderInterface
 
 
 class RockStrategy(StrategyProviderInterface):
-    def selection(self) -> str:
+
+    def select_choice(self) -> str:
         return "Rock"

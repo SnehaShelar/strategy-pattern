@@ -34,14 +34,6 @@ class StrategyProviderFactory:
     def get_provider(cls, provider_name: str) -> StrategyProviderInterface:
         """
         Instantiate and return the requested strategy provider implementation.
-
-        This method looks up the provider name in the internal registry and returns
-        a new instance of the corresponding strategy class. It follows the factory
-        method pattern to decouple object creation from business logic.
-
-        Note:
-            Each call to this method creates a new instance. If singleton behavior
-            is required, consider implementing a caching mechanism.
         """
         provider_cls = cls._providers.get(provider_name)
         if not provider_cls:
@@ -52,17 +44,6 @@ class StrategyProviderFactory:
 def get_strategy_provider() -> StrategyProviderInterface:
     """
     FastAPI dependency that resolves and returns the configured strategy provider.
-
-    This function serves as a dependency injection helper for FastAPI endpoints,
-    automatically determining which strategy implementation to use based on the
-    application's configuration settings. It reads the strategy name from the
-    settings and delegates to the StrategyProviderFactory for instantiation.
-
-    The function follows the Dependency Injection pattern, making it easy to:
-    - Inject strategy implementations into FastAPI route handlers
-    - Mock strategies during testing
-    - Configure different strategies per environment
-    - Switch implementations without modifying endpoint code
 
     Note:
         This function is stateless and can be safely used as a FastAPI dependency.

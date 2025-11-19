@@ -23,8 +23,6 @@ class StrategyContext:
         """
         Replace the current strategy with a different one.
 
-        This allows changing the provider behavior at runtime.
-
         Args:
             strategy (StrategyProviderInterface): A new strategy instance to delegate to.
         """
@@ -40,6 +38,6 @@ class StrategyContext:
         Returns:
             dict: The result of the strategy’s `selection()` method.
         """
-        result = self._strategy.selection()
+        result = self._strategy.select_choice()
         print("Selected choice:", result)
         return result

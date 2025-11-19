@@ -11,5 +11,5 @@ class StrategyProviderInterface(ABC):
     """
 
     @abstractmethod
-    def selection(self) -> str:
+    def select_choice(self) -> str:
         pass

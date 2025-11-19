@@ -2,5 +2,6 @@ from app.strategy_interface import StrategyProviderInterface
 
 
 class PaperStrategy(StrategyProviderInterface):
-    def selection(self) -> str:
+
+    def select_choice(self) -> str:
         return "Paper"
